@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>for you</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: #fffafa;
+            font-family: -apple-system, sans-serif;
+            color: #2d3436;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        h1 { font-size: 1.7rem; margin-bottom: 10px; }
+        .subtext { font-size: 1.1rem; margin-bottom: 30px; opacity: 0.8; }
+
+        .btn-group {
+            position: relative;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            min-width: 250px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1rem;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        #yesBtn { background: #ff6b81; color: white; }
+        #noBtn { background: #f1f2f6; color: #7f8c8d; position: relative; }
+
+        .success-screen {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #fffafa;
+            z-index: 100;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        #popImage {
+            max-width: 90%;
+            max-height: 50vh;
+            border-radius: 20px;
+            margin-top: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="mainContent">
+        <h1>hellooo my belelelelel, i just want to ask you on a date</h1>
+        <div class="subtext">
+            i can’t contain this feeling anymore and i’m going insane <br>
+            <strong>can i take you on a date?</strong>
+        </div>
+
+        <div class="btn-group">
+            <button id="yesBtn">Yes!</button>
+            <button id="noBtn">no</button>
+        </div>
+    </div>
+
+    <div id="successScreen" class="success-screen">
+        <h1 style="font-size: 2.2rem;">YEHEY! ❤️</h1>
+        <p style="font-size: 1.2rem; max-width: 80%;">i’m saur saur glad that you finally accept my invitation</p>
+        <img id="popImage" src="https://g.co/gemini/share/882142e0573e" alt="Happy moment">
+    </div>
+
+    <audio id="sadMusic" src="https://www.myinstants.com/media/sounds/guts-theme-berserk.mp3" loop></audio>
+    <audio id="yeheySound" src="https://www.myinstants.com/media/sounds/children-yay-sound-effect.mp3"></audio>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const sadMusic = document.getElementById('sadMusic');
+        const yeheySound = document.getElementById('yeheySound');
+        const mainContent = document.getElementById('mainContent');
+        const successScreen = document.getElementById('successScreen');
+
+        const moveButton = () => {
+            if (sadMusic.paused) sadMusic.play();
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        };
+
+        noBtn.addEventListener('mouseenter', moveButton);
+        noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveButton(); });
+
+        yesBtn.addEventListener('click', () => {
+            sadMusic.pause();
+            yeheySound.play();
+            mainContent.style.display = 'none';
+            successScreen.style.display = 'flex';
+        });
+    </script>
+
+</body>
+</html>
